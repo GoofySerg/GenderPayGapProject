@@ -1,0 +1,305 @@
+<!--This is the file that will be used to display the data on the website. 
+It will present all of the graphs and also contain a form that will allow users to input their own data.
+The data will be stored in a database and then displayed on the website.
+-->
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gender Pay Gap</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="server.js"></script>
+  </head>
+
+  <body>
+    <!--  -->
+    <div class="navbar">
+      <div class="logo">
+        <a href="#">Gender Pay Gap</a>
+      </div>
+      <ul class="links">
+        <li><a href="#top">World Map</a></li>
+        <li><a href="#line">Line Graph</a></li>
+        <li><a href="#bar">Bar Chart</a></li>
+        <li><a href="recom.html">Recommendations</a></li>
+      </ul>
+    </div>
+    <!-- Map Section -->
+    <div class="map-container">
+      
+      <h2>Graph 1: Gender Pay Gap % (2022) Map in the OECD</h2>
+      <iframe src="gender_pay_gap_map_2022.html"></iframe>
+    </div>
+
+    <!-- Main Content Section -->
+    <div class="content">
+      <section class="section" id="overview">
+        <h2>Overview</h2>
+        <p>
+          This website provides an analysis on the gender pay gap across countries in every continent 
+          in the world. It aims to present the data in such a way that it is easy to understand and
+          make comparisons between countries. It contains all the countries in the OECD which is why
+          some of the countries are not included in the map. The gender pay gap values are in percentage,
+          some countries don't contain values for the entire period of 2005-2022.The data was manipulated
+          in such a way as to produce different graphs.Decile 1 means that they are in the 10th percentile of the population in terms of income,
+          decile 5 means that they are in the 50th percentile and decile 9 means that they are in the 90th percentile
+          The form below allows users to input their own data and see it displayed on the website. Note 
+          that the form will only work if the server is running.
+
+        </p>
+      </section>
+      <!-- The line chart-->
+      <section class="section" id="graphs">
+        <h2>Graph 2: Gender Pay Gap Chart</h2>
+        <iframe
+          id="line"
+          class="graph"
+          src="gender_pay_gap_chart.html"
+        ></iframe>
+      </section>
+
+      <!-- The triple bar chart-->
+      <section class="section">
+        <h2>Graph 3: Avg Gender Pay Gap (2007-2023) Based on Economic Position</h2>
+        <iframe
+          id="bar"
+          class="graph"
+          src="gender_pay_gap_deciles.html"
+        ></iframe>
+      </section>
+
+      <!-- The poll-->
+      <section class="section" id="poll">
+        <h2>Your Experience</h2>
+        <div class="poll-container">
+          <h1>Gender Pay Gap Poll</h1>
+          <form id="genderPayGapForm">
+            <label for="name">Your Name</label>
+            <input type="text" id="name" name="name" required />
+            
+            <label for="name">Year of Birth</label>
+            <input type="number" id="born" name="born" min="1910" max="2025" required />
+
+            <label for="gender">Select Your Gender</label>
+            <div id="bools">
+              <input type="radio" id="male" name="gender" value="Male" required />
+              <label for="male">Male</label>
+
+              <input type="radio" id="female" name="gender" value="Female" required />
+              <label for="female">Female</label>
+
+
+            </div>
+
+            <!-- All the countries -->
+            <label for="oecdCountries">Select a Country</label>
+            <select id="oecdCountries" required>
+              <option value="">Select a Country</option>
+              <option value="Australia">Australia</option>
+              <option value="Austria">Austria</option>
+              <option value="Belgium">Belgium</option>
+              <option value="Canada">Canada</option>
+              <option value="Chile">Chile</option>
+              <option value="Colombia">Colombia</option>
+              <option value="Czech Republic">Czech Republic</option>
+              <option value="Denmark">Denmark</option>
+              <option value="Estonia">Estonia</option>
+              <option value="Finland">Finland</option>
+              <option value="France">France</option>
+              <option value="Germany">Germany</option>
+              <option value="Greece">Greece</option>
+              <option value="Hungary">Hungary</option>
+              <option value="Iceland">Iceland</option>
+              <option value="Ireland">Ireland</option>
+              <option value="Israel">Israel</option>
+              <option value="Italy">Italy</option>
+              <option value="Japan">Japan</option>
+              <option value="Korea">Korea</option>
+              <option value="Latvia">Latvia</option>
+              <option value="Lithuania">Lithuania</option>
+              <option value="Luxembourg">Luxembourg</option>
+              <option value="Mexico">Mexico</option>
+              <option value="Netherlands">Netherlands</option>
+              <option value="New Zealand">New Zealand</option>
+              <option value="Norway">Norway</option>
+              <option value="Poland">Poland</option>
+              <option value="Portugal">Portugal</option>
+              <option value="Slovak Republic">Slovak Republic</option>
+              <option value="Slovenia">Slovenia</option>
+              <option value="Spain">Spain</option>
+              <option value="Sweden">Sweden</option>
+              <option value="Switzerland">Switzerland</option>
+              <option value="Turkey">Turkey</option>
+              <option value="United Kingdom">United Kingdom</option>
+              <option value="United States">United States</option>
+            </select>
+      
+            <label for="gapPercentage">Estimated Gender Pay Gap (%)</label>
+            <input type="number" id="gapPercentage" placeholder="Enter percentage" min="0" max="500" required />
+      
+            <button type="submit">Submit</button>
+          </form>
+          <p id="message" class="message"></p>
+        </div>
+
+      </section>
+
+
+      <section>
+
+        <!--The analysis done on the poll-->
+        <h2>Data analysis</h2>
+        
+        <p id="numOfForms"></p>
+        <div id="statistics">
+          <p id="maxGap">Highest Gender Pay Gap: N/A</p>
+          <p id="minGap">Lowest Gender Pay Gap: N/A</p>
+          <p id="avgGap">Average Gender Pay Gap: N/A</p>
+      </div>
+
+      </section>
+      <section>
+
+        <!--A summary of all of the submissions-->
+        <h2>Submissions</h2>
+        <p id="averagePercentage"></p>
+        <table border="1">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Country</th>
+                    <th>Gender Pay Gap (%)</th>
+                </tr>
+            </thead>
+            <tbody id="submissionsTable">
+                <!-- Data will be inserted here -->
+            </tbody>
+        </table>
+    </section>
+    </div>
+    <button id="resetData">Reset Data</button>
+
+    <footer>
+      © 2025 Gender Pay Gap Analysis
+      <br />
+      
+    </footer>
+
+    <script>
+      //store the data in the local storage
+      let genderPayGapValues = JSON.parse(localStorage.getItem('genderPayGapValues')) || [];
+      
+// Add an event listener to handle form submission
+      document.getElementById('genderPayGapForm').addEventListener('submit', async function(e) {
+          e.preventDefault();// Prevent the default form submission behavior
+        //get the data from the form
+          const name = document.getElementById('name').value.trim();
+          const country = document.getElementById('oecdCountries').value;
+          const percentage = parseFloat(document.getElementById('gapPercentage').value); // Convert to number
+      
+          // Validate the inputs
+          if (!name || !country || isNaN(percentage)) {
+              alert('Please fill out all fields!');
+              return;
+          }
+          
+          try {
+                // Send a POST request to the local server endpoint '/submit'
+              const response = await fetch('http://localhost:3000/submit', {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' }, // Set headers to indicate JSON data
+                  body: JSON.stringify({ name, country, percentage })// Convert data to JSON string for sending
+              });
+      
+              if (response.ok) {// Check if the request was successful
+                  genderPayGapValues.push(percentage);// Add the new value to the array
+                  localStorage.setItem('genderPayGapValues', JSON.stringify(genderPayGapValues)); // Store in localStorage
+      
+                  updateStatistics(); // Update stats after every submission
+                // Retrieve the current number of form submissions from localStorage or set it to 0
+                  let submissionCount = localStorage.getItem('formSubmissions') || 0;
+                  submissionCount = parseInt(submissionCount) + 1;
+                  localStorage.setItem('formSubmissions', submissionCount);
+                 // Update the display of submission count on the page
+                  document.getElementById('numOfForms').textContent = `Number of forms submitted: ${submissionCount}`;
+       // Replace the form with a "Thank You" message after successful submission
+                  document.querySelector('.poll-container').innerHTML = `
+                      <h1>Thank You, ${name}!</h1>
+                      <p>Your response has been recorded.</p>
+                      <button onclick="location.reload()">Submit Another Response</button>
+                  `;
+              } else {
+                  alert('Failed to submit data.');
+              }
+          } catch (error) {
+              console.error('Fetch error:', error); // Log any errors in the console
+              alert('Error submitting data.');
+          }
+      });
+      // Run the following code when the page loads
+      window.onload = function () {
+          let submissionCount = localStorage.getItem('formSubmissions') || 0; // Retrieve submission count from local storage
+          document.getElementById('numOfForms').textContent = `Number of forms submitted: ${submissionCount}`;
+      
+          // Retrieve stored values and update statistics on page load
+          genderPayGapValues = JSON.parse(localStorage.getItem('genderPayGapValues')) || [];
+          updateStatistics();
+      };
+      // Function to update statistics based on stored gender pay gap values
+      function updateStatistics() {
+        // If there are no recorded values, exit the function
+          if (genderPayGapValues.length === 0) return;
+      
+          const maxGap = Math.max(...genderPayGapValues);
+          const minGap = Math.min(...genderPayGapValues);
+          const avgGap = (genderPayGapValues.reduce((a, b) => a + b, 0) / genderPayGapValues.length).toFixed(2);
+        // Update the UI with calculated statistics
+          document.getElementById('maxGap').textContent = `Max Gender Pay Gap: ${maxGap}%`;
+          document.getElementById('minGap').textContent = `Min Gender Pay Gap: ${minGap}%`;
+          document.getElementById('avgGap').textContent = `Average Gender Pay Gap: ${avgGap}%`;
+      }
+      
+// Function to fetch all submissions from the server
+    async function fetchSubmissions() {
+      try {
+          const response = await fetch('/submissions'); // Send GET request to fetch submission data
+          const data = await response.json(); // Parse JSON response
+          const tableBody = document.getElementById('submissionsTable'); // Get table body element
+          tableBody.innerHTML = '';
+// Loop through each submission and create a new table row
+          data.forEach(submission => {
+              const row = `<tr>
+                  <td>${submission.name}</td>
+                  <td>${submission.country}</td>
+                  <td>${submission.percentage}%</td>
+              </tr>`;
+              tableBody.innerHTML += row;
+          });
+      } catch (error) {
+          console.error("Error fetching data:", error);
+      }
+  }
+
+
+// Fetch submissions when the DOM is fully loaded
+  document.addEventListener('DOMContentLoaded', fetchSubmissions);
+
+// Event listener for resetting stored data
+  document.getElementById('resetData').addEventListener('click', function () {
+    localStorage.removeItem('genderPayGapValues'); // Clear stored gender pay gap values
+    localStorage.removeItem('formSubmissions'); // Reset submission count
+    genderPayGapValues = []; // Reset the in-memory array
+
+    // Reset the UI to reflect cleared data
+    document.getElementById('numOfForms').textContent = "Number of forms submitted: 0";
+    document.getElementById('maxGap').textContent = "Max Gender Pay Gap: N/A";
+    document.getElementById('minGap').textContent = "Min Gender Pay Gap: N/A";
+    document.getElementById('avgGap').textContent = "Average Gender Pay Gap: N/A";
+    
+    
+});
+  </script>
+
+  </body>
+</html>

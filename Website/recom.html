@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gender Pay Gap</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+    
+  </head>
+
+  <body>
+    <div class="navbar">
+      <ul class="links">
+        <li><a href="index.html"> Home</a></li>
+        <li><a href="recom.html"> Recommendations</a></li>
+      </ul>
+    </div>
+    <h1>Recomendations</h1>
+    <section class="conclusions">
+        <!-- creates a div that allows us to have a slide in animation -->  
+        <div class="text">
+          <h1>The Line Graph</h1>
+  
+          <p>
+            From my line graph I calculated the average slope of all of the countries
+            together. The average slope of the gender pay gap across all of the countries is around -0.3.<br>
+             This means that across the world, gender pay gap is in fact decreasing.Even though the
+            gap is still decreasing it still exists. This is why we need to continue to fight for
+            pay transparency and equality in the workplace.
+          </p>
+        </div>
+        
+    </section>
+    <section class="conclusions">
+        <!-- creates a div that allows us to have a slide in animation -->  
+        <div class="text">
+          <h1>The Bar Chart</h1>
+  
+          <p>
+            From my graph comparing the gender pay gap across different economic positions, I though that
+            the is a noticable increase in the pay gap as you move up the economic ladder. This is
+            suggests that while lower economic positions are becoming more equal, higher economic positions
+            still have a disparity in pay across genders. After analysing my data I found the average pay gap
+            per economic position, which confirmed my assumptions:<br>
+            Mean Gender Pay Gap for Decile 1: 12.09% <br>
+            Mean Gender Pay Gap for Decile 5: 13.63%<br>
+            Mean Gender Pay Gap for Decile 9: 19.70%<br>
+          </p>
+        </div>
+        
+    </section>
+
+  <div class="container">
+    <section class="conclusions">
+      <!-- creates a div that allows us to have a slide in animation -->  
+      <div class="text">
+        <h1>Countries with the highest Gender Pay Gap: </h1>
+        <table border="1" cellpadding="8" cellspacing="0">
+          <thead>
+              <tr>
+                  <th>Rank</th>
+                  <th>Country Name</th>
+                  <th>Gender Pay Gap (%)</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>1</td>
+                  <td>Korea</td>
+                  <td>29.44</td>
+              </tr>
+              <tr>
+                  <td>2</td>
+                  <td>Japan</td>
+                  <td>26.79</td>
+              </tr>
+              <tr>
+                  <td>3</td>
+                  <td>Estonia</td>
+                  <td>22.92</td>
+              </tr>
+              <tr>
+                  <td>4</td>
+                  <td>Israel</td>
+                  <td>22.33</td>
+              </tr>
+              <tr>
+                  <td>5</td>
+                  <td>Austria</td>
+                  <td>21.04</td>
+              </tr>
+          </tbody>
+      </table>
+      
+      </div>
+  </section>
+
+  <section class="conclusions">
+    <!-- creates a div that allows us to have a slide in animation -->  
+    <div class="text">
+      <h1>Countries with the lowest Gender Pay Gap: </h1>
+      <table border="1" cellpadding="8" cellspacing="0">
+        <thead>
+            <tr>
+                <th>Rank</th>
+                <th>Country Name</th>
+                <th>Gender Pay Gap (%)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>1</td>
+                <td>Türkiye</td>
+                <td>3.00</td>
+            </tr>
+            <tr>
+                <td>2</td>
+                <td>Luxembourg</td>
+                <td>6.00</td>
+            </tr>
+            <tr>
+                <td>3</td>
+                <td>Romania</td>
+                <td>6.09</td>
+            </tr>
+            <tr>
+                <td>4</td>
+                <td>Brazil</td>
+                <td>6.11</td>
+            </tr>
+            <tr>
+                <td>5</td>
+                <td>Belgium</td>
+                <td>7.57</td>
+            </tr>
+        </tbody>
+    </table>
+    
+    
+    </div>
+
+</section>
+  </div>
+
+  <div>
+    
+<section class="conclusions">
+  <p>
+    From this data we can see the best countries to live in if you
+     are looking for a more equal pay. If you are a woman migrating to a new country
+     and you are looking for a country with a smaller pay gap, you should consider the 
+     data above.
+  </p>
+
+</section>
+  </div>
+  <div id="gapformwrapper">
+
+    <section id="gapform">
+      <h2>Is there a GPG in your country?</h2>
+      <div >
+    
+          <label for="oecdCountries">Select a Country</label>
+          <select id="oecdCountries" required>
+            <option value="">Select a Country</option>
+            <option value="Australia">Australia</option>
+            <option value="Austria">Austria</option>
+            <option value="Belgium">Belgium</option>
+            <option value="Canada">Canada</option>
+            <option value="Chile">Chile</option>
+            <option value="Colombia">Colombia</option>
+            <option value="Czech Republic">Czech Republic</option>
+            <option value="Denmark">Denmark</option>
+            <option value="Estonia">Estonia</option>
+            <option value="Finland">Finland</option>
+            <option value="France">France</option>
+            <option value="Germany">Germany</option>
+            <option value="Greece">Greece</option>
+            <option value="Hungary">Hungary</option>
+            <option value="Iceland">Iceland</option>
+            <option value="Ireland">Ireland</option>
+            <option value="Israel">Israel</option>
+            <option value="Italy">Italy</option>
+            <option value="Japan">Japan</option>
+            <option value="Korea">Korea</option>
+            <option value="Latvia">Latvia</option>
+            <option value="Lithuania">Lithuania</option>
+            <option value="Luxembourg">Luxembourg</option>
+            <option value="Mexico">Mexico</option>
+            <option value="Netherlands">Netherlands</option>
+            <option value="New Zealand">New Zealand</option>
+            <option value="Norway">Norway</option>
+            <option value="Poland">Poland</option>
+            <option value="Portugal">Portugal</option>
+            <option value="Slovak Republic">Slovak Republic</option>
+            <option value="Slovenia">Slovenia</option>
+            <option value="Spain">Spain</option>
+            <option value="Sweden">Sweden</option>
+            <option value="Switzerland">Switzerland</option>
+            <option value="Turkey">Turkey</option>
+            <option value="United Kingdom">United Kingdom</option>
+            <option value="United States">United States</option>
+          </select>
+    
+          <label for="femaleWage">Wage for a female (€/hour)</label>
+          <input type="number" class="gapPercentage"  id="femaleWage" placeholder="Enter wage" min="0"  required />
+
+          <label for="maleWage">Wage for a male in equal position (€/hour)</label>
+          <input type="number" class="gapPercentage" id="maleWage" placeholder="Enter wage" min="0" required />
+    
+          <button onclick="calculatePayGap()">Calculate</button>
+
+        
+
+        </form>
+
+        <p id="result"></p>
+        
+        <!-- Plotly Graph -->
+        <div id="graph"></div>
+
+        
+      </div>
+    </section>
+  </div>
+
+    <footer>
+      © 2025 Gender Pay Gap Analysis
+      <br />
+      
+    </footer>
+
+<script>
+    let countries = [];
+    let payGaps = [];
+    
+    function calculatePayGap() {
+      // Get user inputs
+        let country = document.getElementById("oecdCountries").value;
+        let femaleWage = parseFloat(document.getElementById("femaleWage").value);
+        let maleWage = parseFloat(document.getElementById("maleWage").value);
+      //Validate the inputs
+        if (!country || isNaN(femaleWage) || isNaN(maleWage) || femaleWage <= 0 || maleWage <= 0) {
+            alert("Please enter valid inputs.");
+            return;
+        }
+
+        // Calculate gender pay gap percentage
+        let payGap = ((maleWage - femaleWage) / maleWage) * 100;
+
+        // Store data
+        let index = countries.indexOf(country);
+        if (index !== -1) {
+            payGaps[index] = payGap; // Update if country already exists
+        } else {
+            countries.push(country);
+            payGaps.push(payGap);
+        }
+
+        document.getElementById("result").innerText = `Gender Pay Gap in ${country}: ${payGap.toFixed(2)}%`;
+
+        updateGraph();
+    }
+
+
+    function updateGraph() {
+        let data = [{
+            x: countries,
+            y: payGaps,
+            type: "bar",
+            marker: { color: "rgb(255, 99, 132)" } // Red color
+        }];
+
+        let layout = {
+            title: "Gender Pay Gap by Country",
+            xaxis: { title: "Country" },
+            yaxis: { title: "Pay Gap (%)", range: [0, Math.max(...payGaps, 20)] } // Set y-axis range to 20% if the max is less than 20
+        };
+
+        Plotly.newPlot("graph", data, layout);
+    }
+</script>
+    
+  </body>
+</html>
